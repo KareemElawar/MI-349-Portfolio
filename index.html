@@ -7,6 +7,19 @@
     <link rel="icon" type="image/x-icon" href="Images/Logo.png">
     <title>My Portfolio</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- PhotoSwipe Initialization -->
+    <link rel="stylesheet" href="photoswipe/photoswipe.css">
+    <script type="module">
+        import PhotoSwipeLightbox from "./photoswipe/photoswipe-lightbox.esm.min.js";
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallery: ".project-summary",
+            children: "a.lightbox-link",
+            pswpModule: () => import("./photoswipe/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    </script>
 </head>
 <body>
 
@@ -43,7 +56,10 @@
             <article class="project-summary">
             <div>
                 <h3>TreeKeeper</h3>
-                <img src="Images/TreeKeeper.png" width="560" height="315" alt="Title card of game called TreeKeeper">
+                <a href="Images/TreeKeeper.png" class="lightbox-link"
+                    data-pswp-width="630" data-pswp-height="500" data-cropped="true">
+                    <img src="Images/TreeKeeper.png" width="560" height="315" alt="Title card of game called TreeKeeper">
+                </a>                
                 <p>Team Size: 7 | Role: Designer and Programmer <br>Responsibilities:</p>
                 <ul>
                     <li>Tower Defense System Designer</li>
@@ -75,7 +91,10 @@
             <article class="project-summary">
             <div>
                 <h3>Dragon's Hoard</h3>
-                <img src="Images/DragonsHoard.png" width="560" height="315" alt="Title card of game called Dragon's Hoard">
+                <a href="Images/DragonsHoard.png" class="lightbox-link"
+                    data-pswp-width="810" data-pswp-height="610" data-cropped="true">
+                    <img src="Images/DragonsHoard.png" width="560" height="315" alt="Title card of game called Dragon's Hoard">
+                </a>
                 <p>Team Size: 3 | Role: Designer <br>Responsibilities:</p>
                 <ul>
                     <li>Core Systems Designer</li>

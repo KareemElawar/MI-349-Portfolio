@@ -223,6 +223,21 @@ h3 {
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
 }
 
+.project-summary img {
+    object-fit: cover; /* optional, see below */
+}
+
+.lightbox-link {
+    display: block;
+    cursor: zoom-in;
+}
+
+/* --- From PhotoSwipe --- */
+.pswp {
+    --pswp-bg: var(--color-dark);   /* backdrop color */
+    --pswp-icon-color: var(--color-accent);
+}
+
 /* --- Links --- */
 a {
     color: var(--color-accent);
