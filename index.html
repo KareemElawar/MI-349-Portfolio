@@ -10,17 +10,16 @@
 
     <!-- PhotoSwipe Initialization -->
     <link rel="stylesheet" href="photoswipe/photoswipe.css">
-    <script type="module">
-        import PhotoSwipeLightbox from "./photoswipe/photoswipe-lightbox.esm.min.js";
-
-        const lightbox = new PhotoSwipeLightbox({
-            gallery: ".project-summary",
-            children: "a.lightbox-link",
-            pswpModule: () => import("./photoswipe/photoswipe.esm.min.js")
-        });
-        lightbox.init();
-    </script>
+    <script type="module" src="script.js"></script>
 </head>
+
+<!-- 
+Zoom image template - only works in .project-summary
+<a href="Images/NewImage.png" class="lightbox-link" data-pswp-width="1920" data-pswp-height="1080" data-cropped="true"> // set to real size
+    <img src="Images/NewImage.png" width="560" height="315" alt="Describe the image"> // replace alt text 
+</a>
+-->
+
 <body>
 
     <!-- Navigation Section -->
@@ -56,8 +55,7 @@
             <article class="project-summary">
             <div>
                 <h3>TreeKeeper</h3>
-                <a href="Images/TreeKeeper.png" class="lightbox-link"
-                    data-pswp-width="630" data-pswp-height="500" data-cropped="true">
+                <a href="Images/TreeKeeper.png" class="lightbox-link" data-pswp-width="630" data-pswp-height="500" data-cropped="true">
                     <img src="Images/TreeKeeper.png" width="560" height="315" alt="Title card of game called TreeKeeper">
                 </a>                
                 <p>Team Size: 7 | Role: Designer and Programmer <br>Responsibilities:</p>
@@ -68,6 +66,36 @@
                     <li>Wave Designer</li>
                 </ul>
                 <p>Treekeeper is a 3d, top-down, open field tower defense game where the player plays as a druid defending The Great Tree from the fires of industry. Strategically place natural defenses around the tree to protect it from a fully autonomous corporation that has other plans for the land The Great Tree is on. Move around the map, build up defenses, advance them along upgrade trees and combat the corporation’s legions of AI controlled robots.</p>
+                                <div class="project-more" id="treekeeper-more" hidden>
+                    <a href="Images/treekeeperBase.png" class="lightbox-link" data-pswp-width="1024" data-pswp-height="573">
+                        <img src="Images/treekeeperBase.png" width="1024" height="573" loading="lazy" alt="TreeKeeper defense point">
+                    </a>
+                    <p>I designed TreeKeeper’s tower defense system to be able to support large scale defenses and massive waves of enemies. To keep the number of active objects low I made the towers utilize an overarching game manager to run all of their targeting systems instead of individual towers running their own enemy tracking. The same system also controls attacking through direct entity references which makes it so that there are no projectiles used in the game which improved performance. This tracking system supports multiple targeting types that can be assigned to individual towers. These targeting types include:</p>
+                    <ul>
+                        <li><strong>First Target</strong> – Closest to The Great Tree</li>
+                        <li><strong>Last Target</strong> – Farthest from The Great Tree</li>
+                        <li><strong>Closest Target</strong> – Closest to the tower</li>
+                        <li><strong>Strongest Target</strong> – Enemy with the highest health</li>
+                    </ul>
+                    <a href="Images/treekeeperGuide1.png" class="lightbox-link" data-pswp-width="1024" data-pswp-height="764">
+                        <img src="Images/treekeeperGuide1.png" width="1024" height="764" loading="lazy" alt="TreeKeeper tutorial screenshot 1">
+                    </a>
+                    <a href="Images/treekeeperGuide2.png" class="lightbox-link" data-pswp-width="1024" data-pswp-height="767">
+                        <img src="Images/treekeeperGuide2.png" width="1024" height="767" loading="lazy" alt="TreeKeeper tutorial screenshot 2">
+                    </a>
+                    <p>I designed the towers to upgrade based on stages rather than pure stats. The tier 1 tower, Greenhorn Ent, acted as a base for all the others. Each upgrade is an objective improvement on the last tier, but has clear advantages and disadvantages compared to other tower types of the same tier. The stats and features of the towers were calculated, displayed, and updated throughout the development and testing of the game.</p>
+                    <p>Similarly, enemies were also calculated and documented in a spreadsheet. Enemies were designed to pose different challenges to the player’s defenses. Certain enemies require sufficient crowd control while others require focused bursts of damage. The drone in particular was designed to subvert standard defenses by flying over walls and only targeting attack towers and The Great Tree. Enemies were made to navigate to the central defense point from any angle as opposed to other tower defense games that send enemies on designated paths.</p>
+                    <a href="Images/treekeeperAttack.png" class="lightbox-link" data-pswp-width="1024" data-pswp-height="571">
+                        <img src="Images/treekeeperAttack.png" width="1024" height="571" loading="lazy" alt="TreeKeeper wave attack screenshot">
+                    </a>
+                    <p>TreeKeeper features 6 waves that are balanced around the resource economy of passive generation and active generation from destroying enemies. Waves were created through a data table that automatically adjusted per any balance changes to tower, enemy, and economy stats. Each was designed through a flow of resources and damage resulting in a difficulty state that requires the player’s active attention to win. This comes after multiple playtesting sessions over the course of several weeks where I noted each player’s progress, spoken thought analysis of their thoughts, and major actions.</p>
+                    <a href="Images/treekeeperWaves.png" class="lightbox-link">
+                        <img src="Images/treekeeperWaves.png" loading="lazy" alt="TreeKeeper wave data screenshot">
+                    </a>
+                    <p>Waves are created through a Scriptable-Object based phase system where phases are set with enemy types, enemy intervals, direction of attack (or no fixed direction), direction deviation, enemy cluster data, and time till next phase. This system allows for precise creation of waves with specific experience goals as well as controlled deviations.</p>
+                </div>
+                <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="treekeeper-more">Read more</button>
+
                 <a href="https://shawareb-knight.itch.io/treekeeper" target="_blank" rel="noopener">Link to Game</a>
             </div>
             </article>
@@ -84,6 +112,51 @@
                     <li>Document Manager</li>
                 </ul>
                 <p>The Last Halloween is a stealth roguelike where a child uses classic toys to steal as much candy as they can from houses in their neighborhood while also paying off the local witch. The player may use various gadgets to avoid the adults patrolling the houses while stealing as much candy as possible. The houses are procedurally generated utilizing room modules with graphics and aesthetics reminiscent of the 90s and 2000s.</p>
+                                <div class="project-more" id="last-halloween-more" hidden>
+                    <a href="Images/TheLastHalloweenBase.png" class="lightbox-link" data-pswp-width="1024" data-pswp-height="638">
+                        <img src="Images/TheLastHalloweenBase.png" width="1024" height="638" loading="lazy" alt="The Last Halloween gameplay image">
+                    </a>
+                    <p>The stealth system of The Last Halloween is our core gameplay feature in which all other systems converge. I was inspired by the stealth systems of older Assassin’s Creed games. The goal of the stealth system was to keep the player’s head on a swivel while in play and to make them consider their every action. I created various parameters to fine tune the stealth experience.</p>
+                    <ul>
+                        <li>Player
+                            <ul>
+                                <li><strong>Visibility</strong> – Time in enemy line of sight to be detected</li>
+                                <li><strong>Noise</strong> – Noise level value attached to every action</li>
+                            </ul>
+                        </li>
+                        <li>Enemies
+                            <ul>
+                                <li><strong>Noise Detection</strong> – Threshold of noise to adjust patrol</li>
+                                <li><strong>Follow Time</strong> – Time to track player after line of sight is broken</li>
+                            </ul>
+                        </li>
+                        <li>Environment
+                            <ul>
+                                <li><strong>Noise Dampener</strong> – Level noise is reduced per obstacle between player and enemy</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <a href="Images/TheLastHalloweenItems.png" class="lightbox-link" data-pswp-width="1024" data-pswp-height="639">
+                        <img src="Images/TheLastHalloweenItems.png" width="1024" height="639" loading="lazy" alt="The Last Halloween item wheel">
+                    </a>
+                    <p>I also designed and programmed the gadgets the player can use to deal with the enemies.</p>
+                    <ul>
+                        <li><strong>Alarm Clock</strong> – Thrown to attract enemies through noise</li>
+                        <li><strong>Energy Drink</strong> – Consume for temporary speed boost</li>
+                        <li><strong>Tow Bow</strong> – Fire at enemies to stun them</li>
+                    </ul>
+                    <p>These gadgets filled 3 major purposes in a stealth game. To move enemies, to escape enemies, to stop enemies.</p>
+                    <p>The Last Halloween’s procedural generation system uses sectioned modules to build whole houses. I started by making our first draft of modules shapes based on housing and apartment plans I could find. Afterwards I tested modules individually and arranged furniture to act as the primary cover for stealth based on player dimensions and playtesting. Using generated furniture nodes combined with set furniture I added an element of randomness that the player would have to account for when casing rooms for hiding spots.</p>
+                    <a href="Images/TheLastHalloweenDocs.png" class="lightbox-link" data-pswp-width="1024" data-pswp-height="608">
+                        <img src="Images/TheLastHalloweenDocs.png" width="1024" height="608" loading="lazy" alt="The Last Halloween obsidian documentation">
+                    </a>
+                    <p>I created and organized all the documentation in an Obsidian Vault. I organized individual features by their green, yellow, or red light designation. I catered the documentation style based on which members of my team were developing that system. Some features were documented with precise technical implementation or starting points. Others were documented with the overall desired results and connected features. I did this to improve efficiency of the team by ensuring each developer would get exactly what they needed at a glance of the documentation.</p>
+                    <a href="Images/TheLastHalloweenStealth.png" class="lightbox-link">
+                        <img src="Images/TheLastHalloweenStealth.png" loading="lazy" alt="The Last Halloween stealth documentation">
+                    </a>
+                </div>
+                <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="last-halloween-more">Read more</button>
+
                 <a href="https://mannixgames.itch.io/the-last-halloween" target="_blank" rel="noopener">Link to Game</a>
             </div>
             </article>
@@ -91,8 +164,7 @@
             <article class="project-summary">
             <div>
                 <h3>Dragon's Hoard</h3>
-                <a href="Images/DragonsHoard.png" class="lightbox-link"
-                    data-pswp-width="810" data-pswp-height="610" data-cropped="true">
+                <a href="Images/DragonsHoard.png" class="lightbox-link" data-pswp-width="810" data-pswp-height="610" data-cropped="true">
                     <img src="Images/DragonsHoard.png" width="560" height="315" alt="Title card of game called Dragon's Hoard">
                 </a>
                 <p>Team Size: 3 | Role: Designer <br>Responsibilities:</p>
@@ -103,6 +175,22 @@
                     <li>Game Balance Designer</li>
                 </ul>
                 <p>Dragon’s Hoard is a pvp print and play board game where a team of mages work together to loot the dragon’s hoard. The dragon is controlled by one player and all other players are on the mage team. The game is inspired by Dungeons & Dragons and Casting Shadows. The game is made to emulate the mechanical feel of fantasy tabletop role-playing games with a low skill floor and high accessibility.</p>
+                                <div class="project-more" id="dragons-hoard-more" hidden>
+                    <a href="Images/DragonsHoardMap.jpg" class="lightbox-link" data-pswp-width="1024" data-pswp-height="791">
+                        <img src="Images/DragonsHoardMap.jpg" width="1024" height="791" loading="lazy" alt="Dragon’s Hoard game board">
+                    </a>
+                    <p>I developed the functions and system of the mage team. I designed the player actions and the minute to minute gameplay loop. Most of my work came down to developing the spell cards that made up nearly all of the mages possible actions. I used spreadsheets to create a deck of 40 spell cards balanced by resource type, total cost, and power per resource.</p>
+                    <a href="Images/DragonsHoardTable.jpg" class="lightbox-link" data-pswp-width="1024" data-pswp-height="367">
+                        <img src="Images/DragonsHoardTable.jpg" width="1024" height="367" loading="lazy" alt="Spreadsheet of Dragon’s Hoard spell card data">
+                    </a>
+                    <p>I then formatted all of the card data into printable playing cards and went through a couple iterations during playtesting for balance patches regarding card damages, ranges, and resource costs.</p>
+                    <a href="Images/DragonsHoardMap.jpg" class="lightbox-link" data-pswp-width="926" data-pswp-height="1024">
+                        <img src="Images/DragonsHoardMap.jpg" width="926" height="1024" loading="lazy" alt="Printable Dragon’s Hoard spell card">
+                    </a>
+                    <p>I also worked on developing and refining player action economy to ensure fair competition between the mages and dragon across variable mage team sizes. This was done through variable health for mages that changed based on team size; dragons resource cost for actions reducing for large mage teams; increasing the mage win condition threshold; and refining mage action economy.</p>
+                </div>
+                <button type="button" class="read-more-btn" aria-expanded="false" aria-controls="dragons-hoard-more">Read more</button>
+
                 <a href="https://gurujimaan.itch.io/dragons-hoard" target="_blank" rel="noopener">Link to Game</a>
             </div>
             </article>
@@ -115,11 +203,5 @@
             <p>Email: <a href="mailto:totallyrealemail@definitlyfake.com">totallyrealemail@definitlyfake.com</a>.</p>
         </section>
     </main>
-
-    <!-- Footer Section -->
-    <footer>
-        <p>&copy; Footer.</p>
-    </footer>
-
 </body>
 </html>

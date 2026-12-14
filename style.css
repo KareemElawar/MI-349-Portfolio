@@ -45,7 +45,7 @@ nav img {
 
 body {
     display: grid;
-    grid-template-areas: "header" "main" "footer";
+    grid-template-areas: "header" "main";
     grid-template-rows: auto 1fr auto;
     gap: 2rem;
     min-height: 100vh;
@@ -116,9 +116,6 @@ main {
     display: grid;
     gap: 1.5rem;
     align-content: start;
-}
-
-main, footer {
     width: min(100% - 2rem, 52rem); 
     margin-inline: auto;
 }
@@ -202,13 +199,57 @@ h3 {
 }
 
 .project-summary a[target="_blank"] {
-    margin-top: auto; 
+    margin-top:  0.75rem; 
     align-self: flex-start;
 }
 
 .project-summary:hover {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
 }
+
+/* --- Expand Cards --- */
+.project-summary {
+    scroll-margin-top: 10rem;
+}
+
+.read-more-btn {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.5rem 1.25rem;
+    background-color: transparent;
+    border: 2px solid var(--color-accent);
+    border-radius: 0.5rem;
+    color: var(--color-accent);
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.read-more-btn:hover,
+.read-more-btn:focus-visible {
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+}
+
+.project-summary .project-more {
+    margin-bottom: 1rem;
+}
+
+.project-summary .project-more img {
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+.project-summary .project-more ul ul {
+    margin: 0.25rem 0;
+}
+
+#projects:has(.is-expanded) {
+    align-items: start;
+}
+
+
 
 /* --- Media --- */
 .project-summary img,
@@ -257,17 +298,6 @@ a[target="_blank"] {
     transform: rotate(-2deg);
 }
 
-/* --- Footer --- */
-footer {
-    grid-area: footer; 
-    margin-bottom: 2rem;
-    padding: 1rem;
-    background-color: var(--color-navy);
-    border-radius: 1rem;
-    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.4);
-    text-align: center;
-}
-
 /* --- Breakpoints --- */
 @media (min-width: 600px) {
     nav { flex-direction: row; justify-content: space-between; }
@@ -280,7 +310,7 @@ footer {
 }
 
 @media (min-width: 1200px) {
-    main, footer { width: min(100% - 6rem, 75rem); }
+    main { width: min(100% - 6rem, 75rem); }
     #projects { grid-template-columns: repeat(3, 1fr); }
     .project-summary:first-of-type { grid-column: auto; }
 }
